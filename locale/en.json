@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Session dashboard",
+    "description": "A local dashboard for any DSH session and conversation: an overview of all sessions, a turn-by-turn timeline, tokens and estimated cost, model and tool breakdowns, plus an in-conversation Dashboard view. Read-only over ~/.dsh, no network."
+  }
+}

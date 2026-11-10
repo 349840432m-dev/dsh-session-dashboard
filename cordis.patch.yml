@@ -1,0 +1,15 @@
+# dsh-session-dashboard bundle patch.
+#
+# Installing this package adds the bundle to the profile; this layer mounts its
+# one plugin row. The row id must be unique across every layer: DSH already
+# ships `session-stats` / `session-stats-panel` style rows, so this bundle uses
+# `session-dashboard`.
+#
+# The Host half registers one same-origin HTTP prefix route
+# (`/session-dashboard-api`) on the harness web server and serves read-only
+# JSON derived from ~/.dsh (session projection cache + session logs). The Web
+# half is declared in package.json `dsh.client` and registers the sidebar entry,
+# the main panel, and a per-conversation "仪表盘" tab.
+- insert:
+    - id: session-dashboard
+      name: dsh-session-dashboard

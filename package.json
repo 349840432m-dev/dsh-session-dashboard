@@ -1,0 +1,72 @@
+{
+  "name": "dsh-session-dashboard",
+  "version": "0.1.0",
+  "description": "DeepSeek Harness 插件：会话仪表盘 —— 为任意会话与对话提供本地仪表盘，包含全部会话总览、逐轮对话时间线、Token 与成本、模型与工具分布；侧栏入口 + 会话内「仪表盘」视图。",
+  "keywords": [
+    "deepseek",
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "plugin",
+    "dashboard",
+    "session",
+    "conversation",
+    "token",
+    "cost",
+    "会话",
+    "仪表盘"
+  ],
+  "license": "MIT",
+  "author": "dsh-session-dashboard contributors",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/349840432m-dev/dsh-session-dashboard.git"
+  },
+  "homepage": "https://github.com/349840432m-dev/dsh-session-dashboard#readme",
+  "bugs": {
+    "url": "https://github.com/349840432m-dev/dsh-session-dashboard/issues"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "icon": "./icon.svg",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "docs",
+    "assets",
+    "locale",
+    "cordis.patch.yml",
+    "screenshots.json",
+    "icon.svg",
+    "README.md",
+    "README.zh-CN.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20",
+    "dsh": ">=0.2.0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node verify/engine.test.mjs && node verify/routes.test.mjs && node verify/client.test.mjs"
+  }
+}
