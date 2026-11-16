@@ -1,6 +1,6 @@
 {
   "name": "dsh-session-dashboard",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "DeepSeek Harness 插件：会话仪表盘 —— 为任意会话与对话提供本地仪表盘，包含全部会话总览、逐轮对话时间线、Token 与成本、模型与工具分布；侧栏入口 + 会话内「仪表盘」视图。",
   "keywords": [
     "deepseek",
