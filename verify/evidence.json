@@ -1,0 +1,18 @@
+{
+  "sourceHash": "c0b2f17fc10ef6c56ee7abda2b6bbce85a41f16869b3972d8ed8e7678cfc7663",
+  "capturedAt": "2026-11-10T02:12:59.083Z",
+  "screenshots": [
+    {
+      "file": "docs/preview.png",
+      "sha256": "f7c614a9da1f7f7b5692dca913481ec18f94d7aaf776ba86b5daada449cf21d4",
+      "bytes": 236579,
+      "mtime": "2026-11-10T02:12:59.083Z"
+    },
+    {
+      "file": "docs/preview-detail.png",
+      "sha256": "9998abe09934d3e959d60eb740811e1eb13849c0d7b72bd766a47cfb744fac59",
+      "bytes": 157932,
+      "mtime": "2026-11-10T02:11:37.776Z"
+    }
+  ]
+}
