@@ -124,5 +124,50 @@ const noGuard = await callWith(
 );
 assert.equal(noGuard.status, 403, '没配守卫也必须拒绝（失败关闭）');
 
+// Lean-verified 回归：route-guard 对 NaN / 空串 / 非法状态码失败关闭
+for (const bad of [Number.NaN, '', false, 'forbidden', 999, -1]) {
+  const res = await callWith(
+    createDashboardRouter(engine, { trust: () => bad }),
+    'GET',
+    '/session-dashboard-api/health'
+  );
+  assert.equal(res.status, 403, `非法守卫返回值 ${String(bad)} 必须失败关闭为 403`);
+}
+
+// Lean-verified 回归：/overview 未传 range、空串或负数时回退默认 30 天（不再因 Number(null)===0 误查全量）
+const seenRanges = [];
+const spyRouter = createDashboardRouter(
+  {
+    status: () => ({ ok: true }),
+    overview: async ({ rangeDays }) => {
+      seenRanges.push(rangeDays);
+      return { ok: true, rangeDays };
+    },
+    detail: async () => ({ ok: false, status: 404 }),
+  },
+  { trust: () => 0 }
+);
+for (const path of [
+  '/session-dashboard-api/overview',
+  '/session-dashboard-api/overview?range=',
+  '/session-dashboard-api/overview?range=-7',
+  '/session-dashboard-api/overview?range=all',
+  '/session-dashboard-api/overview?range=0',
+  '/session-dashboard-api/overview?range=14',
+]) {
+  const r = await callWith(spyRouter, 'GET', path);
+  assert.equal(r.status, 200);
+}
+assert.deepEqual(seenRanges, [30, 30, 30, 0, 0, 14], 'range 解析必须符合默认 30 天与非负契约');
+
+// Lean-verified 回归：/session/:id 遇到畸形 percent-encoding 返回 400 而非 500
+const malformed = await callWith(spyRouter, 'GET', '/session-dashboard-api/session/%E0%A4%A');
+assert.equal(malformed.status, 400, '畸形 URI 编码应返回 400');
+
+// Lean-verified 回归：pricing.callCost 对负 token 截断为 0，成本恒非负
+const { callCost } = await import('../lib/engine/pricing.js');
+const negCost = callCost({ inputTokens: -1000, cacheReadTokens: -50, cacheWriteTokens: -20, outputTokens: -10 }, 'deepseek-flash', Date.now());
+assert.equal(negCost.cost, 0, '负 token 必须截断为 0，不能算出负成本');
+
 engine.dispose();
 console.log('[routes.test] PASS');
