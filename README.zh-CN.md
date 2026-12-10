@@ -40,10 +40,10 @@
 
 ```sh
 # 从 GitHub 源码安装
-dsh plugin --profile web add github:349840432m-dev/dsh-session-dashboard
+dsh plugin --profile web add github:Dylanslin/dsh-session-dashboard
 
 # 或安装预构建 Release 包（免构建、免 build 授权）
-dsh plugin --profile web add https://github.com/349840432m-dev/dsh-session-dashboard/releases/latest/download/dsh-session-dashboard.tgz
+dsh plugin --profile web add https://github.com/Dylanslin/dsh-session-dashboard/releases/latest/download/dsh-session-dashboard.tgz
 
 # 或本地目录
 dsh plugin --profile <profile> add link:/绝对路径/dsh-session-dashboard

@@ -19,10 +19,10 @@ Install it from the **Plugins** page in DSH, or from a shell:
 
 ```sh
 # from GitHub source
-dsh plugin --profile web add github:349840432m-dev/dsh-session-dashboard
+dsh plugin --profile web add github:Dylanslin/dsh-session-dashboard
 
 # or the prebuilt release tarball (no build step, no build approval)
-dsh plugin --profile web add https://github.com/349840432m-dev/dsh-session-dashboard/releases/latest/download/dsh-session-dashboard.tgz
+dsh plugin --profile web add https://github.com/Dylanslin/dsh-session-dashboard/releases/latest/download/dsh-session-dashboard.tgz
 
 # or a local checkout
 dsh plugin --profile <profile> add link:/absolute/path/dsh-session-dashboard

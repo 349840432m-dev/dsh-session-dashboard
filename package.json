@@ -20,11 +20,11 @@
   "author": "dsh-session-dashboard contributors",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/349840432m-dev/dsh-session-dashboard.git"
+    "url": "git+https://github.com/Dylanslin/dsh-session-dashboard.git"
   },
-  "homepage": "https://github.com/349840432m-dev/dsh-session-dashboard#readme",
+  "homepage": "https://github.com/Dylanslin/dsh-session-dashboard#readme",
   "bugs": {
-    "url": "https://github.com/349840432m-dev/dsh-session-dashboard/issues"
+    "url": "https://github.com/Dylanslin/dsh-session-dashboard/issues"
   },
   "type": "module",
   "main": "lib/index.js",
